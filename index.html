@@ -94,7 +94,7 @@ figcaption{font-size:.86rem; color:var(--muted); margin-top:8px; text-align:cent
       <a class="btn ghost" href="https://ammarmohmaeda.github.io/nac-landsat-change/" target="_blank" rel="noopener">المشروع الثاني: تغير لاندسات</a>
     </div>
     <p class="pending">
-      تطبيق <span dir="ltr">Earth Engine</span>: قيد النشر. الرابط هيتحط هنا أول ما التطبيق يتنشر من حساب صاحب المشروع.
+      تطبيق <span dir="ltr">Earth Engine</span>: قيد النشر. النشر من الـ<span dir="ltr">Code Editor</span> بيحتاج كمان اختيار <span dir="ltr">Cloud Project</span> للسكربت، والرابط هيتحط هنا أول ما التطبيق يتنشر من حساب صاحب المشروع.
     </p>
   </div>
 </header>
@@ -102,9 +102,9 @@ figcaption{font-size:.86rem; color:var(--muted); margin-top:8px; text-align:cent
 <main class="wrap">
 
 <section class="stats" aria-label="أرقام سريعة">
-  <div><b>٣٧٬٤٩٢</b><span>مبنى بثقة ٠٫٧ أو أعلى</span></div>
+  <div><b>٣٧٬٤٩٢</b><span>بصمة كشفها النموذج بثقة ٠٫٧ أو أعلى</span></div>
   <div><b>٤٤٬٦٢٨</b><span>بصمة بكل درجات الثقة</span></div>
-  <div><b>٩٫٠١</b><span>كم² إجمالي مساحة البصمات</span></div>
+  <div><b>٩٫٠١</b><span>كم² مجموع مساحات البصمات المتقاطعة</span></div>
   <div><b>٧٨</b><span>م² وسيط مساحة المبنى</span></div>
 </section>
 
@@ -132,6 +132,11 @@ figcaption{font-size:.86rem; color:var(--muted); margin-top:8px; text-align:cent
     <tr><td>نوع الهندسة</td><td><span dir="ltr">Polygon</span> لكل مبنى</td></tr>
   </table>
   <p class="note">
+    الكتالوج نفسه استنتاجي: نسخة <span dir="ltr">v3</span> اتعملت في مايو ٢٠٢٣ من صور جوية عالية الدقة، والجدول مافيهوش تاريخ تصوير لكل بصمة.
+    فالرقم هنا عدد بصمات كشفها النموذج وعدّت حد الثقة ٠٫٧، مش حصر ميداني ولا تعداد حالي، ومش كل مبنى جوه المنطقة بالكامل،
+    لأن <span dir="ltr">filterBounds</span> بيختار اللي بيتقاطع مع المستطيل مش اللي جواه بالكامل.
+  </p>
+<p class="note">
     الرقم المنشور محسوب من ملفات <span dir="ltr">v3</span> العامة (بلاطة <span dir="ltr">S2</span> مستوى ٦ رقم <span dir="ltr">1457</span> اللي بتغطي القاهرة)
     بشرط تقاطع البصمة مع حدود المنطقة وثقة ٠٫٧ أو أعلى. مش ناتج تشغيل داخل حساب <span dir="ltr">Earth Engine</span>، والسكربت اللي بيعمل نفس الحصر
     (وبنفس شرط الثقة) موجود تحت بالكامل.
@@ -153,7 +158,7 @@ figcaption{font-size:.86rem; color:var(--muted); margin-top:8px; text-align:cent
   <div class="big">
     <div><b>٣٧٬٤٩٢</b><span>مبنى داخل المنطقة بثقة ٠٫٧ أو أعلى</span></div>
     <div><b>٩٫٠١ كم²</b><span>إجمالي مساحة البصمات، حوالي ٢٫٧٪ من مساحة المنطقة</span></div>
-    <div><b>١١٤</b><span>مبنى لكل كم² في المتوسط</span></div>
+    <div><b>١١٤</b><span>بصمة لكل كم² في المتوسط</span></div>
   </div>
   <p>
     من ٤٤٬٦٢٨ بصمة في المنطقة بكل درجات الثقة، فضل ٣٧٬٤٩٢ بعد شرط الثقة، أي إن الشرط شال حوالي ١٦٪ من البصمات
@@ -170,9 +175,7 @@ figcaption{font-size:.86rem; color:var(--muted); margin-top:8px; text-align:cent
     </tbody>
   </table>
   <p>
-    الفئة الأعلى ثقة هي الأقل عدداً والأكبر مساحة: ٣٬٧٥٧ مبنى بوسيط ٣٣٥ م²، وده متوقع في العاصمة الإدارية لأن المباني الحكومية
-    والمؤسسية الكبيرة هي اللي بتتكشف بثقة عالية، بينما المباني الصغيرة والمخازن والمباني تحت الإنشاء بتقع في الفئات الأقل.
-  </p>
+    الفئة الأعلى ثقة هي الأقل عدداً والأكبر مساحة: ٣٬٧٥٧ بصمة بوسيط ٣٣٥ م². الكتالوج مافيهوش حقل لنوع المبنى، فمينفعش نستنتج منه إن دي مباني حكومية أو مؤسسية، اللي ينفع نقوله إن البصمات الكبيرة هي اللي النموذج بيثق فيها أكتر.
 
   <figure class="mapfig">
     <img src="buildings_map.svg" alt="بصمات المباني فوق منطقة العاصمة الإدارية" loading="lazy">
